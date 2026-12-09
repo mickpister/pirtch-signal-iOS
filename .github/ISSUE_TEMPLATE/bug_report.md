@@ -8,7 +8,7 @@ assignees: ''
 ---
 
 <!--
-GitHub Issues are for bugs in the Signal iOS client only. They are not for questions, comments, or feature requests.
+GitHub Issues are for bugs in the Pirtch iOS client only. They are not for questions, comments, or feature requests.
 
 - Feature requests and discussion: https://community.signalusers.org
 - Support: https://support.signal.org or support@signal.org
@@ -26,7 +26,7 @@ Administrative:
 
 Details:
 
-- [ ] I have verified that the issue reproduces on the latest version of Signal.
+- [ ] I have verified that the issue reproduces on the latest version of Pirtch.
 - [ ] I have included a detailed description and steps to reproduce.
 - [ ] I have included screenshots or a screen recording documenting the issue.
 - [ ] I have included debug logs from all devices involved.
@@ -55,8 +55,8 @@ Details:
 ### Devices
 
 <!-- List every device involved, including linked devices. -->
-- iDevice A, iOS X.Y.Z, Signal X.Y.Z
-- iDevice B, iOS X.Y.Z, Signal X.Y.Z
+- iDevice A, iOS X.Y.Z, Pirtch X.Y.Z
+- iDevice B, iOS X.Y.Z, Pirtch X.Y.Z
 
 ### Debug logs
 

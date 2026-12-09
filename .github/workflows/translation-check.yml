@@ -24,10 +24,10 @@ jobs:
         run: swift build --package-path Scripts/translation-validator
 
       - name: Validate InfoPlist.strings
-        run: Scripts/translation-validator/.build/debug/translation-validator Signal/translations/en.lproj/InfoPlist.strings
+        run: Scripts/translation-validator/.build/debug/translation-validator Pirtch/translations/en.lproj/InfoPlist.strings
 
       - name: Validate Localizable.strings
-        run: Scripts/translation-validator/.build/debug/translation-validator Signal/translations/en.lproj/Localizable.strings
+        run: Scripts/translation-validator/.build/debug/translation-validator Pirtch/translations/en.lproj/Localizable.strings
 
       - name: Validate PluralAware.stringsdict
-        run: Scripts/translation-validator/.build/debug/translation-validator Signal/translations/en.lproj/PluralAware.stringsdict
+        run: Scripts/translation-validator/.build/debug/translation-validator Pirtch/translations/en.lproj/PluralAware.stringsdict

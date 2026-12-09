@@ -4,7 +4,7 @@ import plistlib
 
 TEMPLATE_PATH = "ci_scripts/tag_template.txt"
 FEATURE_FLAG_LEVEL_PATH = "ci_scripts/feature_flag_level.txt"
-INFO_PLIST = "Signal/Signal-Info.plist"
+INFO_PLIST = "Pirtch/Pirtch-Info.plist"
 
 
 def write_level(level):

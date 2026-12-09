@@ -10,22 +10,22 @@ fi
 
 # Capture project hashes that we want to add to the Info.plist
 cd $PROJECT_DIR
-_git_commit_signal=`git log --pretty=oneline --decorate=no | head -1`
+_git_commit_pirtch=`git log --pretty=oneline --decorate=no | head -1`
 
 # Remove existing .plist entry, if any.
-/usr/libexec/PlistBuddy -c "Delete BuildDetails" Signal/Signal-Info.plist || true
+/usr/libexec/PlistBuddy -c "Delete BuildDetails" Pirtch/Pirtch-Info.plist || true
 # Add new .plist entry.
-/usr/libexec/PlistBuddy -c "add BuildDetails dict" Signal/Signal-Info.plist
+/usr/libexec/PlistBuddy -c "add BuildDetails dict" Pirtch/Pirtch-Info.plist
 
 echo "CONFIGURATION: ${CONFIGURATION}"
 if [ "${CONFIGURATION}" = "App Store Release" ]; then
-    /usr/libexec/PlistBuddy -c "add :BuildDetails:XCodeVersion string '${XCODE_VERSION_MAJOR}.${XCODE_VERSION_MINOR}'" Signal/Signal-Info.plist
-    /usr/libexec/PlistBuddy -c "add :BuildDetails:SignalCommit string '$_git_commit_signal'" Signal/Signal-Info.plist
+    /usr/libexec/PlistBuddy -c "add :BuildDetails:XCodeVersion string '${XCODE_VERSION_MAJOR}.${XCODE_VERSION_MINOR}'" Pirtch/Pirtch-Info.plist
+    /usr/libexec/PlistBuddy -c "add :BuildDetails:PirtchCommit string '$_git_commit_pirtch'" Pirtch/Pirtch-Info.plist
 
     # Use UTC
     _build_datetime=`date -u`
-    /usr/libexec/PlistBuddy -c "add :BuildDetails:DateTime string '$_build_datetime'" Signal/Signal-Info.plist
+    /usr/libexec/PlistBuddy -c "add :BuildDetails:DateTime string '$_build_datetime'" Pirtch/Pirtch-Info.plist
 
     _build_timestamp=`date +%s`
-    /usr/libexec/PlistBuddy -c "add :BuildDetails:Timestamp integer $_build_timestamp" Signal/Signal-Info.plist
+    /usr/libexec/PlistBuddy -c "add :BuildDetails:Timestamp integer $_build_timestamp" Pirtch/Pirtch-Info.plist
 fi

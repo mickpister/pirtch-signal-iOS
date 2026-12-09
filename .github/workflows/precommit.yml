@@ -49,11 +49,11 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          path: 'Signal-iOS'
+          path: 'Pirtch-iOS'
 
       - name: Fetch base commit
         if: github.event_name == 'pull_request'
-        working-directory: Signal-iOS
+        working-directory: Pirtch-iOS
         run: git fetch origin --depth 1 ${{ github.base_ref }}
 
       - name: Install dependencies
@@ -85,7 +85,7 @@ jobs:
 
       - name: Run precommit on files changed in the PR
         if: github.event_name == 'pull_request'
-        working-directory: Signal-iOS
+        working-directory: Pirtch-iOS
         run: |
           # Generating acknowledgements needs resolved Swift packages, which
           # only exist after a build. main.yml checks them after it builds.

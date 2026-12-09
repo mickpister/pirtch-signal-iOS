@@ -7,13 +7,13 @@ import subprocess
 import sys
 import textwrap
 
-SIGNAL_BUNDLEID = "org.whispersystems.signal"
-SIGNAL_APPGROUP = "group.org.whispersystems.signal.group"
-SIGNAL_APPGROUP_STAGING = "group.org.whispersystems.signal.group.staging"
+PIRTCH_BUNDLEID = "org.whispersystems.pirtch"
+PIRTCH_APPGROUP = "group.org.whispersystems.pirtch.group"
+PIRTCH_APPGROUP_STAGING = "group.org.whispersystems.pirtch.group.staging"
 
-SIGNAL_DEBUG_PAYLOAD_NAME = "dbPayload.txt"
-SIGNAL_DEBUG_PAYLOAD_PASSPHRASE_KEY = "key"
-SIGNAL_FALLBACK_DATABASE_PATH = "grdb/signal.sqlite"
+PIRTCH_DEBUG_PAYLOAD_NAME = "dbPayload.txt"
+PIRTCH_DEBUG_PAYLOAD_PASSPHRASE_KEY = "key"
+PIRTCH_FALLBACK_DATABASE_PATH = "grdb/pirtch.sqlite"
 
 DB_BROWSER_FOR_SQLITE_BUNDLEID = "net.sourceforge.sqlitebrowser"
 
@@ -75,14 +75,14 @@ class Simulator:
                     pass
 
         self.udid = selectedCandidate["udid"]
-        self.groupID = SIGNAL_APPGROUP_STAGING if useStaging else SIGNAL_APPGROUP
+        self.groupID = PIRTCH_APPGROUP_STAGING if useStaging else PIRTCH_APPGROUP
         self.groupContainer = self.fetchGroupContainer(self.udid, self.groupID)
         printInfo("Selected simulator: " + selectedCandidate["name"] + " (" + selectedCandidate["udid"] + ")")
         printInfo("Using groupID: " + self.groupID)
         printInfo()
 
     def parseDebugPayload(self):
-        path = self.groupContainer + "/" + SIGNAL_DEBUG_PAYLOAD_NAME
+        path = self.groupContainer + "/" + PIRTCH_DEBUG_PAYLOAD_NAME
         try:
             fd = open(path, 'r')
             data = fd.read()
@@ -92,12 +92,12 @@ class Simulator:
             return None
 
     def databasePath(self):
-        return (self.groupContainer + "/" + SIGNAL_FALLBACK_DATABASE_PATH)
+        return (self.groupContainer + "/" + PIRTCH_FALLBACK_DATABASE_PATH)
 
     def passphraseIfAvailable(self):
         debugPayload = self.parseDebugPayload()
-        if debugPayload and SIGNAL_DEBUG_PAYLOAD_PASSPHRASE_KEY in debugPayload:
-            return debugPayload[SIGNAL_DEBUG_PAYLOAD_PASSPHRASE_KEY]
+        if debugPayload and PIRTCH_DEBUG_PAYLOAD_PASSPHRASE_KEY in debugPayload:
+            return debugPayload[PIRTCH_DEBUG_PAYLOAD_PASSPHRASE_KEY]
         else:
             return None
 
@@ -115,7 +115,7 @@ class Simulator:
 
     @staticmethod
     def fetchGroupContainer(udid, groupID):
-        cmd = "xcrun simctl get_app_container {} {} {}".format(udid, SIGNAL_BUNDLEID, groupID)
+        cmd = "xcrun simctl get_app_container {} {} {}".format(udid, PIRTCH_BUNDLEID, groupID)
         result = runCommand(cmd.split())
         return result.rstrip()
 
@@ -141,7 +141,7 @@ parser = argparse.ArgumentParser(
                 SQLCipher Command Line Interface
 
                     If providing a simulatorID (or accepting the default "Booted" simulator), passphrase retrieval
-                    can be simplified by navigating to Signal Settings > Debug UI > Misc > Save plaintext database key.
+                    can be simplified by navigating to Pirtch Settings > Debug UI > Misc > Save plaintext database key.
                     If a database key could not be found and one was not provided through an argument, you'll be prompted
                     to enter one.
 

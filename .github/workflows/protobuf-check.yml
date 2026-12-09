@@ -6,7 +6,7 @@ on:
       - '.github/workflows/protobuf-check.yml'
       - '**/*.pb.swift'
       - '**/*.proto'
-      - 'SignalServiceKit/Protos/Generated/**'
+      - 'PirtchServiceKit/Protos/Generated/**'
   push:
     branches:
       - main
@@ -15,7 +15,7 @@ on:
       - '.github/workflows/protobuf-check.yml'
       - '**/*.pb.swift'
       - '**/*.proto'
-      - 'SignalServiceKit/Protos/Generated/**'
+      - 'PirtchServiceKit/Protos/Generated/**'
 
 # On PRs, "head_ref" is defined and is consistent across updates. On
 # pushes, it's not defined, so we use "run_id", which is unique across
@@ -43,7 +43,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          path: 'Signal-iOS'
+          path: 'Pirtch-iOS'
 
       - name: Cache protoc
         id: cache-protoc
@@ -71,9 +71,9 @@ jobs:
         run: echo "$GITHUB_WORKSPACE/Swift-Protobuf/.build/release" >> "$GITHUB_PATH"
 
       - name: Check for differences
-        working-directory: Signal-iOS
+        working-directory: Pirtch-iOS
         run: |
-          pushd SignalServiceKit/Protos
+          pushd PirtchServiceKit/Protos
           make
           popd
           git add .

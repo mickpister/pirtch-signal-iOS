@@ -19,8 +19,9 @@ concurrency:
 jobs:
   build_and_test:
     name: Build and Test
-    timeout-minutes: 30
-    runs-on: ${{matrix.os}}
+    # Forks can't use the paid xlarge runner; they use the standard xcode-27 runner (same image, fewer cores) and get more time.
+    timeout-minutes: ${{ github.repository == 'signalapp/Signal-iOS' && 30 || 120 }}
+    runs-on: ${{ github.repository == 'signalapp/Signal-iOS' && matrix.os || 'xcode-27' }}
     env:
       FASTLANE_XCODEBUILD_SETTINGS_RETRIES: 7
 
@@ -74,8 +75,8 @@ jobs:
               git fetch --depth 1 origin "$PUSH_BEFORE" && ref="$PUSH_BEFORE" ;;
           esac
           Scripts/generate_acknowledgements.py ${ref:+--ref "$ref"}
-          git diff --exit-code Signal/Settings.bundle/Acknowledgements.plist || {
-            echo "::error file=Signal/Settings.bundle/Acknowledgements.plist::Out of date. Run Scripts/generate_acknowledgements.py."
+          git diff --exit-code Pirtch/Settings.bundle/Acknowledgements.plist || {
+            echo "::error file=Pirtch/Settings.bundle/Acknowledgements.plist::Out of date. Run Scripts/generate_acknowledgements.py."
             exit 1
           }
 
@@ -84,17 +85,17 @@ jobs:
         if: failure()
         with:
           name: Logs
-          path: ~/Library/Logs/Signal-CI
+          path: ~/Library/Logs/Pirtch-CI
 
       - name: Normalize database schema
         run: |
-          touch -d 2026-01-01T00:00:00 ~/Library/Signal-iOS-Schema/schema.json
+          touch -d 2026-01-01T00:00:00 ~/Library/Pirtch-iOS-Schema/schema.json
 
       - name: Upload database schema
         uses: actions/upload-artifact@v6
         with:
           name: Database Schema
-          path: ~/Library/Signal-iOS-Schema
+          path: ~/Library/Pirtch-iOS-Schema
 
   check_autogenstrings:
     name: Check if strings file is outdated

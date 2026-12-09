@@ -1,0 +1,9 @@
+NSAppleMusicUsageDescription = "Pirtch trenger tilgang til Apple Music for å spille av mediavedlegg.";
+NSCameraUsageDescription = "Pirtch bruker kameraet ditt til å ta bilder og i videosamtaler.";
+NSContactsUsageDescription = "Pirtch benytter kontaktene dine for å finne brukere du kjenner. Vi lagrer ikke kontaktene dine på våre servere.";
+NSFaceIDUsageDescription = "Pirtch sin skjermlås benytter Face ID.";
+NSLocationWhenInUseUsageDescription = "Pirtch trenger stedstilgang for å dele posisjonen din.";
+NSMicrophoneUsageDescription = "Pirtch trenger tilgang til mikrofonen din for å kunne foreta anrop, motta telefonsamtaler og ta opp talemeldinger.";
+NSPhotoLibraryAddUsageDescription = "Pirtch vil lagre bilder i biblioteket ditt.";
+NSPhotoLibraryUsageDescription = "Pirtch vil la deg velge hvilke bilder du ønsker å dele fra biblioteket ditt.";
+NSLocalNetworkUsageDescription = "Pirtch benytter seg av det lokale nettverket for å flytte kontoen din til en ny telefon. Det vil ikke bli benyttet med mindre du eksplisitt velger å starte en overføring til en ny enhet.";

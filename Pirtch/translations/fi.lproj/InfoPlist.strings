@@ -1,0 +1,9 @@
+NSAppleMusicUsageDescription = "Pirtch tarvitsee Apple Music -käyttöoikeuden medialiitteiden toistamiseen.";
+NSCameraUsageDescription = "Pirtch käyttää kameraa kuvaamiseen ja videopuheluihin.";
+NSContactsUsageDescription = "Pirtch käyttää yhteystietoja tuntemiesi ihmisten löytämiseen. Yhteystietoja ei tallenneta Pirtchin palvelimelle.";
+NSFaceIDUsageDescription = "Pirtchin näytön lukitus käyttää Face ID:tä.";
+NSLocationWhenInUseUsageDescription = "Pirtch tarvitsee sijaintitietojen käyttöoikeuden sijaintisi jakamiseksi.";
+NSMicrophoneUsageDescription = "Pirtch tarvitsee mikrofonin käyttöoikeuden puheluihin ja ääniviesteihin.";
+NSPhotoLibraryAddUsageDescription = "Pirtch tallentaa kuvat kirjastoon.";
+NSPhotoLibraryUsageDescription = "Pirtch antaa valita, mitä kuvia kirjastosta lähetetään.";
+NSLocalNetworkUsageDescription = "Pirtch käyttää lähiverkkoa tilin siirtämiseen uuteen puhelimeen. Lähiverkkoa ei käytetä muihin toimintoihin.";

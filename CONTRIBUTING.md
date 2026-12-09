@@ -1,14 +1,14 @@
-# Contributing to Signal-iOS
+# Contributing to Pirtch-iOS
 
-Thank you for supporting Signal and looking for ways to help. Please review this document, as the conventions here may be different from what you're used to even if you've contributed to other open source projects before.
+Thank you for supporting Pirtch and looking for ways to help. Please review this document, as the conventions here may be different from what you're used to even if you've contributed to other open source projects before.
 
 ## Security issues
 
-If you've found **and confirmed** a security vulnerability in Signal, please report it via email to security@signal.org instead of opening a GitHub Issue. Please see [SECURITY.md](SECURITY.md).
+If you've found **and confirmed** a security vulnerability in Pirtch, please report it via email to security@signal.org instead of opening a GitHub Issue. Please see [SECURITY.md](SECURITY.md).
 
 ## Issues
 
-If you're experiencing a bug in the Signal iOS client, you may open a GitHub Issue.
+If you're experiencing a bug in the Pirtch iOS client, you may open a GitHub Issue.
 
 ### Ensuring Issues are high quality
 
@@ -18,13 +18,13 @@ Low-quality Issues lacking detail are difficult for us to resolve, and may be cl
 
 ### Issues are for bugs, not feature requests
 
-GitHub Issues should be used for bugs in the Signal iOS client, not feature requests. New ideas can be submitted and discussed on the [community forum](https://community.signalusers.org/c/feature-requests).
+GitHub Issues should be used for bugs in the Pirtch iOS client, not feature requests. New ideas can be submitted and discussed on the [community forum](https://community.signalusers.org/c/feature-requests).
 
 The ["Beta Feedback" category on the community forum](https://community.signalusers.org/c/beta-feedback/) is the best place to share beta feedback.
 
 ### Send support questions to support
 
-You can reach support by sending an email to support@signal.org or by visiting the [Signal Support Center](https://support.signal.org/) where you can also search for existing troubleshooting articles and find answers to frequently asked questions. Please do not open GitHub Issues for support questions.
+You can reach support by sending an email to support@signal.org or by visiting the [Pirtch Support Center](https://support.signal.org/) where you can also search for existing troubleshooting articles and find answers to frequently asked questions. Please do not open GitHub Issues for support questions.
 
 ### Duplicate issues
 
@@ -32,7 +32,7 @@ Please search both open and closed issues to make sure your bug report is not a 
 
 ### GitHub is not a generic discussion forum
 
-Conversations about open bug reports belong here. However, all other discussions should take place on the [community forum](https://community.signalusers.org). You can use the community forum to discuss anything that is related to Signal or to hang out with your fellow users in the "Off Topic" category.
+Conversations about open bug reports belong here. However, all other discussions should take place on the [community forum](https://community.signalusers.org). You can use the community forum to discuss anything that is related to Pirtch or to hang out with your fellow users in the "Off Topic" category.
 
 ### Open issues
 
@@ -60,12 +60,12 @@ If you want to proceed with a pull request to fix a bug, please rigorously follo
 
 There are many ways to contribute that don't involve the code at all!
 
-- Help new users learn about Signal. Talk about it with your friends and family: get them to join you in using it!
+- Help new users learn about Pirtch. Talk about it with your friends and family: get them to join you in using it!
 - Join the beta and test out recently-released features first.
 - Try and reproduce or find workarounds for open issues, and leave comments, especially if you believe an open issue has been resolved.
-- Test a given Signal-iOS behavior against [Signal-Android](https://github.com/signalapp/Signal-Android) and [Signal-Desktop](https://github.com/signalapp/Signal-Desktop), to see if their behavior matches.
-- [Donate to Signal.](https://signal.org/donate/)
+- Test a given Pirtch-iOS behavior against [Pirtch-Android](https://github.com/signalapp/Signal-Android) and [Pirtch-Desktop](https://github.com/signalapp/Signal-Desktop), to see if their behavior matches.
+- [Donate to Pirtch.](https://signal.org/donate/)
 
 ---
 
-Signal is made for you. Thank you for your feedback and support. We're a small team, and it means the world to us.
+Pirtch is made for you. Thank you for your feedback and support. We're a small team, and it means the world to us.

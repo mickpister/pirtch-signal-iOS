@@ -21,7 +21,7 @@ WORKFLOW_PREFIXES = [
 
 
 def get_marketing_version():
-    with open("../Signal/Signal-Info.plist", "rb") as file:
+    with open("../Pirtch/Pirtch-Info.plist", "rb") as file:
         contents = plistlib.load(file)
     return contents["CFBundleShortVersionString"]
 

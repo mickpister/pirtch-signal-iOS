@@ -1,6 +1,6 @@
 --exclude Pods
---exclude SignalServiceKit/Protos/Generated
---exclude SignalUI/Emoji/Generated
+--exclude PirtchServiceKit/Protos/Generated
+--exclude PirtchUI/Emoji/Generated
 --exclude **/*.pb.swift
 --exclude **/*+SDS.swift
 

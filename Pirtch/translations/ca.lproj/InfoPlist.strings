@@ -1,0 +1,9 @@
+NSAppleMusicUsageDescription = "El Pirtch necessita usar l'Apple Music per a reproduir fitxers adjunts.";
+NSCameraUsageDescription = "El Pirtch usa la càmera per a fer fotografies i per a trucades de vídeo.";
+NSContactsUsageDescription = "El Pirtch usa els contactes per a trobar usuaris que coneixeu. No emmagatzemem els vostres contactes al servidor.";
+NSFaceIDUsageDescription = "El bloqueig de pantalla del Pirtch usa el Face ID.";
+NSLocationWhenInUseUsageDescription = "El Pirtch necessita accés a la ubicació per a compartir l'actual.";
+NSMicrophoneUsageDescription = "El Pirtch necessita accés al micròfon per a fer i rebre trucades i enregistrar missatges de veu.";
+NSPhotoLibraryAddUsageDescription = "El Pirtch desarà les fotografies a la biblioteca.";
+NSPhotoLibraryUsageDescription = "El Pirtch us permetrà triar quines fotografies de la biblioteca voleu enviar.";
+NSLocalNetworkUsageDescription = "El Pirtch usa la xarxa local perquè pugueu transferir directament el vostre compte a un telèfon nou. No s’usarà tret que decidiu explícitament iniciar una transferència a un dispositiu nou.";

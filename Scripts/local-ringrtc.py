@@ -12,7 +12,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 RINGRTC_LINK = REPO / "ringrtc"
-WORKSPACE = REPO / "Signal-LocalRingRTC.xcworkspace"
+WORKSPACE = REPO / "Pirtch-LocalRingRTC.xcworkspace"
 
 
 def require_xcode_quit():
@@ -34,7 +34,7 @@ def cleanup():
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Open Signal in Xcode using a local RingRTC checkout.",
+        description="Open Pirtch in Xcode using a local RingRTC checkout.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
     parser.add_argument(
@@ -69,7 +69,7 @@ def main():
     RINGRTC_LINK.symlink_to(ringrtc)
 
     shutil.rmtree(WORKSPACE, ignore_errors=True)
-    shutil.copytree(REPO / "Signal.xcworkspace", WORKSPACE)
+    shutil.copytree(REPO / "Pirtch.xcworkspace", WORKSPACE)
     contents = WORKSPACE / "contents.xcworkspacedata"
     contents.write_text(
         contents.read_text().replace(

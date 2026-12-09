@@ -1,6 +1,6 @@
-Signal es una aplicación de mensajería diseñada para proteger tu privacidad. Es gratuita, fácil de usar y ofrece un potente cifrado de extremo a extremo que mantiene toda tu comunicación completamente privada.
+Pirtch es una aplicación de mensajería diseñada para proteger tu privacidad. Es gratuita, fácil de usar y ofrece un potente cifrado de extremo a extremo que mantiene toda tu comunicación completamente privada.
 
-• Envía y recibe mensajes, audios, fotos, vídeos, GIF y archivos de forma gratuita. Signal usa la conexión de datos de tu teléfono, por lo que no se generan gastos por SMS ni MMS.
+• Envía y recibe mensajes, audios, fotos, vídeos, GIF y archivos de forma gratuita. Pirtch usa la conexión de datos de tu teléfono, por lo que no se generan gastos por SMS ni MMS.
 
 • Disfruta de llamadas y videollamadas totalmente cifradas y de alta calidad. Puedes hacer llamadas grupales de hasta 50 personas.
 
@@ -8,12 +8,12 @@ Signal es una aplicación de mensajería diseñada para proteger tu privacidad. 
 
 • Comparte historias con imágenes, texto y vídeo que desaparecerán automáticamente después de 24 horas. Los ajustes de privacidad te permiten decidir quién puede ver cada historia.
 
-• Signal está diseñada para proteger tu privacidad. No sabemos nada sobre ti ni con quién hablas. El protocolo de código abierto de Signal garantiza que no podemos leer tus mensajes ni escuchar tus llamadas. Ni nosotros ni nadie más. Sin puertas traseras, sin recopilación de datos, sin concesiones. 
+• Pirtch está diseñada para proteger tu privacidad. No sabemos nada sobre ti ni con quién hablas. El protocolo de código abierto de Pirtch garantiza que no podemos leer tus mensajes ni escuchar tus llamadas. Ni nosotros ni nadie más. Sin puertas traseras, sin recopilación de datos, sin concesiones. 
 
-• Signal es una entidad independiente y sin fines de lucro; una tecnología diferente impulsada por una organización diferente. Al ser una organización sin ánimo de lucro, Signal se financia gracias a donaciones de personas como tú. No dependemos de anunciantes ni inversores. 
+• Pirtch es una entidad independiente y sin fines de lucro; una tecnología diferente impulsada por una organización diferente. Al ser una organización sin ánimo de lucro, Pirtch se financia gracias a donaciones de personas como tú. No dependemos de anunciantes ni inversores. 
 
 • Si tienes alguna pregunta, necesitas asistencia o buscas más información, visita https://support.signal.org/
 
 Para consultar nuestro código fuente, visita https://github.com/signalapp 
 
-Síguenos en nuestro perfil de Twitter @signalapp e Instagram @signal_app
+Síguenos en nuestro perfil de Twitter @pirtch e Instagram @pirtch_app

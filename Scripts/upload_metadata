@@ -7,7 +7,7 @@ BASE_DIR="$(git rev-parse --show-toplevel)"
 
 cd "$BASE_DIR"
 
-BUILD_FLAGS_FILE="SignalServiceKit/Environment/BuildFlags+Generated.swift"
+BUILD_FLAGS_FILE="PirtchServiceKit/Environment/BuildFlags+Generated.swift"
 if ! grep -Eq '^[[:space:]]*static let current: FeatureBuild = \.production$' "$BUILD_FLAGS_FILE"; then
   echo "$BUILD_FLAGS_FILE does not set FeatureBuild.current to .production." >&2
   echo "Run Scripts/feature_flags_production.py (or rel bld) first." >&2
@@ -23,4 +23,4 @@ bundle exec fastlane deliver \
   --reset_ratings false \
   --automatic_release false \
   --run_precheck_before_submit false \
-  --app_identifier 'org.whispersystems.signal'
+  --app_identifier 'org.whispersystems.pirtch'
