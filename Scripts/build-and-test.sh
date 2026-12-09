@@ -37,6 +37,7 @@ set -o pipefail \
   -scheme Pirtch \
   -destination "platform=iOS Simulator,id=$LATEST_IOS_SIM_ID" \
   -disableAutomaticPackageResolution \
+  ${=XCODEBUILD_TEST_ARGS} \
   -test-timeouts-enabled YES \
   -maximum-test-execution-time-allowance 300 \
   -default-test-execution-time-allowance 60 \

@@ -12,7 +12,7 @@ class PirtchProxyTest: XCTestCase {
             "https://signal.tube/#example.com",
             "sgnl://signal.tube/#example.com",
             "sgnl://signal.tube/extrapath?extra=query#example.com",
-            "HTTPS://PIRTCH.TUBE/#EXAMPLE.COM",
+            "HTTPS://SIGNAL.TUBE/#EXAMPLE.COM",
         ]
         for href in validHrefs {
             let url = URL(string: href)!

@@ -58,7 +58,30 @@ jobs:
         with:
           bundler-cache: true
 
+      - name: Start hang watchdog (diagnostics)
+        run: |
+          # If the test log stops growing for 10 minutes, sample the simulator test processes so a hang leaves evidence.
+          nohup bash -c '
+            DIR="$HOME/Library/Logs/Pirtch-CI"; LOG="$DIR/Pirtch-CI.log"
+            while sleep 60; do
+              [ -f "$LOG" ] || continue
+              age=$(( $(date +%s) - $(stat -f %m "$LOG") ))
+              if [ "$age" -gt 600 ]; then
+                for pid in $(pgrep -f "Bundle/Application/.*Pirtch.app|xctest|xcodebuild"); do
+                  sample "$pid" 5 -file "$DIR/sample-$pid.txt" >/dev/null 2>&1
+                done
+                ps aux > "$DIR/ps-at-hang.txt"
+                exit 0
+              fi
+            done
+          ' >/dev/null 2>&1 &
+
       - name: Build and Test
+        timeout-minutes: 75
+        env:
+          # Forks run on the standard Xcode runner (3 cores) instead of the xlarge one: run Swift Testing/XCTest serially so
+          # tests that block a thread on async work cannot starve the shared cooperative thread pool.
+          XCODEBUILD_TEST_ARGS: ${{ github.repository == 'signalapp/Signal-iOS' && ' ' || '-parallel-testing-enabled NO' }}
         run: Scripts/build-and-test.sh
 
       - name: Check acknowledgements
@@ -82,7 +105,7 @@ jobs:
 
       - name: Upload build logs
         uses: actions/upload-artifact@v7
-        if: failure()
+        if: failure() || cancelled()
         with:
           name: Logs
           path: ~/Library/Logs/Pirtch-CI
