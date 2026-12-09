@@ -47,7 +47,7 @@ jobs:
     runs-on: macos-26
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           path: 'Pirtch-iOS'
 
@@ -62,12 +62,12 @@ jobs:
 
       - name: Cache SwiftFormat
         id: cache-swiftformat
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: SwiftFormat/.build
           key: SwiftFormat-${{ env.swiftformat-ref }}-${{ env.DEVELOPER_DIR }}
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         if: steps.cache-swiftformat.outputs.cache-hit != 'true'
         with:
           path: 'SwiftFormat'
