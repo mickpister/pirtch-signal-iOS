@@ -1,0 +1,9 @@
+NSAppleMusicUsageDescription = "Norint paleisti medijos priedus, „Pirtch“ reikalinga „Apple Music“.";
+NSCameraUsageDescription = "Norint daryti nuotraukas ir skambinti su vaizdu, „Pirtch“ reikalingas jūsų fotoaparatas.";
+NSContactsUsageDescription = "„Pirtch“ naudoja jūsų adresatus, kad rastų jūsų pažįstamus naudotojus. Jūsų adresatų neišsaugome serveryje.";
+NSFaceIDUsageDescription = "„Pirtch“ ekrano užraktas naudoja veido ID.";
+NSLocationWhenInUseUsageDescription = "Norint bendrinti jūsų dabartinę vietovę, „Pirtch“ reikia prieigos prie vietovės.";
+NSMicrophoneUsageDescription = "Tam, kad būtų galima skambinti ir gauti skambučius bei įrašyti balso žinutes, „Pirtch“ reikalinga prieiga prie jūsų mikrofono.";
+NSPhotoLibraryAddUsageDescription = "„Pirtch“ nuotraukas išsaugos jūsų bibliotekoje.";
+NSPhotoLibraryUsageDescription = "„Pirtch“ leis pasirinkti, kurias nuotraukas iš jūsų bibliotekos siųsti.";
+NSLocalNetworkUsageDescription = "„Pirtch“ naudoja vietinį tinklą, kad leistų tiesiogiai perkelti jūsų paskyrą į naują telefoną. Jis nebus naudojamas, nebent aiškiai pasirinksite pradėti perkėlimą į naują įrenginį.";

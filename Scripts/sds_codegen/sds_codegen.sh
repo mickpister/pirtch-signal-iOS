@@ -13,9 +13,9 @@ set -eux
 Scripts/sds_codegen/sds_parse_swift_bridging.py --src-path  . --swift-bridging-path Scripts/sds_codegen/sds-includes
 
 # We parse Obj-C source files (.m only, not .mm yet) to extract simple class descriptions (class name, base class, property names and types, etc.)
-Scripts/sds_codegen/sds_parse_objc.py --src-path SignalServiceKit/ --swift-bridging-path Scripts/sds_codegen/sds-includes
+Scripts/sds_codegen/sds_parse_objc.py --src-path PirtchServiceKit/ --swift-bridging-path Scripts/sds_codegen/sds-includes
 
 Scripts/sds_codegen/sds_regenerate.sh
 
 # lint & reformat generated sources
-find SignalServiceKit -type f -exec grep --quiet --fixed-strings '// --- CODE GENERATION MARKER' {} \; -print0 | xargs -0 Scripts/precommit.py
+find PirtchServiceKit -type f -exec grep --quiet --fixed-strings '// --- CODE GENERATION MARKER' {} \; -print0 | xargs -0 Scripts/precommit.py

@@ -219,4 +219,4 @@ if __name__ == "__main__":
     if os.path.exists(swift_bridging_path):
         shutil.rmtree(swift_bridging_path)
 
-    process_dir(src_dir_path, "SignalServiceKit", swift_bridging_path)
+    process_dir(src_dir_path, "PirtchServiceKit", swift_bridging_path)

@@ -1,6 +1,8 @@
-# Signal iOS
+# Pirtch iOS
 
-Signal is a free and open source messaging app for simple private communication with friends.
+Pirtch is a free and open source messaging app for simple private communication with friends.
+
+Pirtch iOS is a fork of [Signal-iOS](https://github.com/signalapp/Signal-iOS) by Signal Messenger, LLC, licensed under the GNU AGPLv3 (see [LICENSE](LICENSE)).
 
 [![Available on the App Store](https://signal.org/external/images/app-store-download-badge.svg)](https://apps.apple.com/app/id874139669)
 
@@ -12,15 +14,15 @@ For troubleshooting and questions, please visit our [support center](https://sup
 
 ## Contributing Bug Reports
 
-The best way to submit a bug report or support request is [via the Support Center](https://support.signal.org/hc/requests/new). Signal iOS doesn't collect any analytics or telemetry, and we rely on your feedback to help us troubleshoot and fix problems when something isn't working correctly.
+The best way to submit a bug report or support request is [via the Support Center](https://support.signal.org/hc/requests/new). Pirtch iOS doesn't collect any analytics or telemetry, and we rely on your feedback to help us troubleshoot and fix problems when something isn't working correctly.
 
 ## Contributing Code
 
-Instructions for how to configure your development environment and build Signal iOS can be found in [BUILDING.md](https://github.com/signalapp/Signal-iOS/blob/main/BUILDING.md). We also recommend reading the [contribution guidelines](https://github.com/signalapp/Signal-iOS/blob/main/CONTRIBUTING.md).
+Instructions for how to configure your development environment and build Pirtch iOS can be found in [BUILDING.md](https://github.com/signalapp/Signal-iOS/blob/main/BUILDING.md). We also recommend reading the [contribution guidelines](https://github.com/signalapp/Signal-iOS/blob/main/CONTRIBUTING.md).
 
 ## Contributing Ideas
 
-Have something you want to say about Signal Foundation projects or want to be part of the conversation? Get involved in the [community forum](https://community.signalusers.org).
+Have something you want to say about Pirtch Foundation projects or want to be part of the conversation? Get involved in the [community forum](https://community.signalusers.org).
 
 ## Cryptography Notice
 

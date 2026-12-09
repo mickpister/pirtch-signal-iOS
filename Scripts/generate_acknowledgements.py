@@ -10,15 +10,15 @@ from pathlib import Path
 from lint.util import get_changed_paths
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-OUTPUT_PATH = REPO_ROOT / "Signal/Settings.bundle/Acknowledgements.plist"
+OUTPUT_PATH = REPO_ROOT / "Pirtch/Settings.bundle/Acknowledgements.plist"
 THIRD_PARTY_PATH = REPO_ROOT / "ThirdParty"
-WORKSPACE_PATH = REPO_ROOT / "Signal.xcworkspace"
+WORKSPACE_PATH = REPO_ROOT / "Pirtch.xcworkspace"
 PACKAGE_RESOLVED_PATH = WORKSPACE_PATH / "xcshareddata/swiftpm/Package.resolved"
 
 # Only run if any of these paths have changed
 INPUT_PATHS = (
-    "Signal.xcworkspace/xcshareddata/swiftpm/Package.resolved",
-    "Signal/Settings.bundle/Acknowledgements.plist",
+    "Pirtch.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "Pirtch/Settings.bundle/Acknowledgements.plist",
     "Scripts/generate_acknowledgements.py",
     "ThirdParty/",
 )
@@ -110,7 +110,7 @@ def get_source_packages_path():
             "-workspace",
             WORKSPACE_PATH,
             "-scheme",
-            "Signal",
+            "Pirtch",
             "-showBuildSettings",
             "-json",
             "-disableAutomaticPackageResolution",

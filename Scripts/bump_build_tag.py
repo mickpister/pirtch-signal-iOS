@@ -6,9 +6,9 @@ import subprocess
 import tag_template
 
 INFO_PLIST_PATHS = [
-    "Signal/Signal-Info.plist",
-    "SignalShareExtension/Info.plist",
-    "SignalNSE/Info.plist",
+    "Pirtch/Pirtch-Info.plist",
+    "PirtchShareExtension/Info.plist",
+    "PirtchNSE/Info.plist",
 ]
 
 

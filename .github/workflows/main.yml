@@ -19,8 +19,9 @@ concurrency:
 jobs:
   build_and_test:
     name: Build and Test
-    timeout-minutes: 30
-    runs-on: ${{matrix.os}}
+    # Forks can't use the paid xlarge runner; they use the standard xcode-27 runner (same image, fewer cores) and get more time.
+    timeout-minutes: ${{ github.repository == 'signalapp/Signal-iOS' && 30 || 120 }}
+    runs-on: ${{ github.repository == 'signalapp/Signal-iOS' && matrix.os || 'xcode-27' }}
     env:
       FASTLANE_XCODEBUILD_SETTINGS_RETRIES: 7
 
@@ -38,7 +39,7 @@ jobs:
         run: |
           echo DEVELOPER_DIR=/Applications/${{matrix.xcode}}.app >> "$GITHUB_ENV"
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Check Xcode version
         run: |
@@ -57,7 +58,33 @@ jobs:
         with:
           bundler-cache: true
 
+      - name: Start hang watchdog (diagnostics)
+        run: |
+          # If the test log stops growing for 10 minutes, sample the simulator test processes so a hang leaves evidence.
+          nohup bash -c '
+            DIR="$HOME/Library/Logs/Pirtch-CI"; LOG="$DIR/Pirtch-CI.log"
+            while sleep 60; do
+              [ -f "$LOG" ] || continue
+              age=$(( $(date +%s) - $(stat -f %m "$LOG") ))
+              if [ "$age" -gt 600 ]; then
+                for pid in $(pgrep -f "Bundle/Application/.*Pirtch.app|xctest|xcodebuild"); do
+                  sample "$pid" 5 -file "$DIR/sample-$pid.txt" >/dev/null 2>&1
+                done
+                ps aux > "$DIR/ps-at-hang.txt"
+                exit 0
+              fi
+            done
+          ' >/dev/null 2>&1 &
+
       - name: Build and Test
+        timeout-minutes: 75
+        env:
+          # Forks run on the standard Xcode runner (3 cores) instead of the xlarge one: run Swift Testing/XCTest serially so
+          # tests that block a thread on async work cannot starve the shared cooperative thread pool.
+          XCODEBUILD_TEST_ARGS: ${{ github.repository == 'signalapp/Signal-iOS' && ' ' || '-parallel-testing-enabled NO' }}
+          # Serial tests on the 3-core fork runner are slower than upstream's xlarge runner: synchronous DB-heavy tests
+          # (e.g. OWSUDManagerTest/testMode_withProfileKey) can exceed the 60s default allowance. Upstream keeps 60s.
+          XCODEBUILD_DEFAULT_TEST_TIME_ALLOWANCE: ${{ github.repository == 'signalapp/Signal-iOS' && '60' || '180' }}
         run: Scripts/build-and-test.sh
 
       - name: Check acknowledgements
@@ -74,43 +101,101 @@ jobs:
               git fetch --depth 1 origin "$PUSH_BEFORE" && ref="$PUSH_BEFORE" ;;
           esac
           Scripts/generate_acknowledgements.py ${ref:+--ref "$ref"}
-          git diff --exit-code Signal/Settings.bundle/Acknowledgements.plist || {
-            echo "::error file=Signal/Settings.bundle/Acknowledgements.plist::Out of date. Run Scripts/generate_acknowledgements.py."
+          git diff --exit-code Pirtch/Settings.bundle/Acknowledgements.plist || {
+            echo "::error file=Pirtch/Settings.bundle/Acknowledgements.plist::Out of date. Run Scripts/generate_acknowledgements.py."
             exit 1
           }
 
       - name: Upload build logs
-        uses: actions/upload-artifact@v6
-        if: failure()
+        uses: actions/upload-artifact@v7
+        if: failure() || cancelled()
         with:
           name: Logs
-          path: ~/Library/Logs/Signal-CI
+          path: ~/Library/Logs/Pirtch-CI
 
       - name: Normalize database schema
         run: |
-          touch -d 2026-01-01T00:00:00 ~/Library/Signal-iOS-Schema/schema.json
+          touch -d 2026-01-01T00:00:00 ~/Library/Pirtch-iOS-Schema/schema.json
 
       - name: Upload database schema
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: Database Schema
-          path: ~/Library/Signal-iOS-Schema
+          path: ~/Library/Pirtch-iOS-Schema
+
+  build_unsigned:
+    name: Build unsigned app (no signing)
+    # No Apple account or certificates: code signing is turned off, and the result is an unsigned .ipa artifact.
+    timeout-minutes: 120
+    runs-on: ${{ github.repository == 'signalapp/Signal-iOS' && 'xcode-27-xlarge' || 'xcode-27' }}
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check Xcode version
+        run: |
+          Scripts/check_xcode_version.py --relaxed
+
+      - name: Download Metal toolchain
+        run: |
+          xcodebuild -downloadComponent MetalToolchain
+
+      - name: Resolve Swift packages
+        run: |
+          xcodebuild -resolvePackageDependencies -workspace Pirtch.xcworkspace -scheme Pirtch
+
+      - name: Build unsigned app for iOS devices
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -workspace Pirtch.xcworkspace \
+            -scheme Pirtch \
+            -configuration Debug \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            -disableAutomaticPackageResolution \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build \
+            2>&1 | tee "$RUNNER_TEMP/build-unsigned.log" | xcbeautify --renderer github-actions --disable-logging
+
+      - name: Package unsigned .ipa
+        run: |
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$RUNNER_TEMP/dd/Build/Products/Debug-iphoneos/Pirtch.app" "$RUNNER_TEMP/ipa/Payload/"
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "$GITHUB_WORKSPACE/Pirtch-unsigned.ipa" Payload)
+
+      - name: Upload unsigned .ipa
+        uses: actions/upload-artifact@v7
+        with:
+          name: Pirtch-unsigned-ipa
+          path: Pirtch-unsigned.ipa
+
+      - name: Upload build log
+        uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: build-unsigned-log
+          path: ${{ runner.temp }}/build-unsigned.log
 
   check_autogenstrings:
     name: Check if strings file is outdated
 
     timeout-minutes: 10
 
-    runs-on: macos-26
+    runs-on: ${{ github.repository == 'signalapp/Signal-iOS' && 'macos-26' || 'xcode-27' }}
 
     if: github.event_name == 'pull_request'
 
     steps:
       - name: Set Xcode version
         run: |
-          echo DEVELOPER_DIR=/Applications/Xcode_26.6.app >> "$GITHUB_ENV"
+          echo DEVELOPER_DIR=${{ github.repository == 'signalapp/Signal-iOS' && '/Applications/Xcode_26.6.app' || '/Applications/Xcode_27.2.app' }} >> "$GITHUB_ENV"
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Run genstrings
         run: Scripts/translation/auto-genstrings

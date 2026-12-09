@@ -1,0 +1,22 @@
+{
+  "images" : [
+    {
+      "filename" : "pirtch-login-keys-checkmark.pdf",
+      "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "pirtch-login-keys-checkmark-dark.pdf",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

@@ -1,0 +1,9 @@
+NSAppleMusicUsageDescription = "Pirtch musí použít Apple Music pro přehrání mediálních příloh.";
+NSCameraUsageDescription = "Pirtch používá váš fotoaparát pro pořizování snímků a pro videohovory.";
+NSContactsUsageDescription = "Pirtch používá vaše kontakty, aby našel uživatele, které znáte. Vaše kontakty na našich serverech neuchováváme.";
+NSFaceIDUsageDescription = "Uzamčení obrazovky v aplikaci Pirtch využívá Face ID.";
+NSLocationWhenInUseUsageDescription = "Pirtch potřebuje přístup k vaší pozici, aby ji mohl sdílet.";
+NSMicrophoneUsageDescription = "Pirtch potřebuje přístup k vašemu mikrofonu pro hovory a nahrávání hlasových zpráv.";
+NSPhotoLibraryAddUsageDescription = "Pirtch uloží fotografie do vaší knihovny.";
+NSPhotoLibraryUsageDescription = "Pirtch vás nechá vybrat, které fotografie z vaší knihovny chcete odeslat.";
+NSLocalNetworkUsageDescription = "Pro přímý přesun vašeho účtu do nového telefonu používá Pirtch místní síť. Toto nebude použito, pokud explicitně nezahájíte přenos do nového zařízení.";

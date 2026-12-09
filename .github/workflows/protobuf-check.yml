@@ -6,7 +6,7 @@ on:
       - '.github/workflows/protobuf-check.yml'
       - '**/*.pb.swift'
       - '**/*.proto'
-      - 'SignalServiceKit/Protos/Generated/**'
+      - 'PirtchServiceKit/Protos/Generated/**'
   push:
     branches:
       - main
@@ -15,7 +15,7 @@ on:
       - '.github/workflows/protobuf-check.yml'
       - '**/*.pb.swift'
       - '**/*.proto'
-      - 'SignalServiceKit/Protos/Generated/**'
+      - 'PirtchServiceKit/Protos/Generated/**'
 
 # On PRs, "head_ref" is defined and is consistent across updates. On
 # pushes, it's not defined, so we use "run_id", which is unique across
@@ -28,7 +28,8 @@ concurrency:
 
 env:
   # Path format pulled from https://github.com/actions/runner-images/blob/main/images/macos/macos-26-arm64-Readme.md#xcode
-  DEVELOPER_DIR: /Applications/Xcode_26.6.app
+  # Forks: macos-26 runners are often not acquired (capacity); use the xcode-27 runner with Xcode 27.2, as main.yml does.
+  DEVELOPER_DIR: ${{ github.repository == 'signalapp/Signal-iOS' && '/Applications/Xcode_26.6.app' || '/Applications/Xcode_27.2.app' }}
   # v1.39.0
   swift-protobuf-ref: 3d537cb81aef272a03cb3be815439e9bf0eb3bd3
 
@@ -38,21 +39,21 @@ jobs:
 
     timeout-minutes: 10
 
-    runs-on: macos-26
+    runs-on: ${{ github.repository == 'signalapp/Signal-iOS' && 'macos-26' || 'xcode-27' }}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
-          path: 'Signal-iOS'
+          path: 'Pirtch-iOS'
 
       - name: Cache protoc
         id: cache-protoc
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: Swift-Protobuf/.build
           key: swift-protobuf-${{ env.swift-protobuf-ref }}-${{ env.DEVELOPER_DIR }}
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         if: steps.cache-protoc.outputs.cache-hit != 'true'
         with:
           path: 'Swift-Protobuf'
@@ -71,9 +72,9 @@ jobs:
         run: echo "$GITHUB_WORKSPACE/Swift-Protobuf/.build/release" >> "$GITHUB_PATH"
 
       - name: Check for differences
-        working-directory: Signal-iOS
+        working-directory: Pirtch-iOS
         run: |
-          pushd SignalServiceKit/Protos
+          pushd PirtchServiceKit/Protos
           make
           popd
           git add .
@@ -83,7 +84,7 @@ jobs:
           git diff --cached --exit-code
 
       - name: Upload patch
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: diff.patch

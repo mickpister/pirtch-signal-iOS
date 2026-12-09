@@ -1,0 +1,9 @@
+NSAppleMusicUsageDescription = "Pirtch'in içerik eklentilerini oynatması için Apple Music'e ihtiyacı var.";
+NSCameraUsageDescription = "Pirtch fotoğraf çekmek ve görüntülü aramalar gerçekleştirmek için kameranızı kullanır.";
+NSContactsUsageDescription = "Pirtch tanıdığınız kullanıcıları bulmak için rehberinizi kullanır. Kişilerinizi sunuclarımızda saklamamaktayız.";
+NSFaceIDUsageDescription = "Pirtch'in Ekran Kilidi Face ID kullanır.";
+NSLocationWhenInUseUsageDescription = "Pirtch'in mevcut konumunuzu paylaşmak için konum erişimine ihtiyacı var.";
+NSMicrophoneUsageDescription = "Pirtch'in sesli aramalar gerçekleştirmek ve sesli iletiler gönderebilmek için mikrofonunuza erişime ihtiyacı var.";
+NSPhotoLibraryAddUsageDescription = "Pirtch fotoğrafları albümlerinize kaydedecektir.";
+NSPhotoLibraryUsageDescription = "Pirtch, göndermek istediğiniz fotoğrafları albümlerinizden seçmenizi sağlayacaktır.";
+NSLocalNetworkUsageDescription = "Pirtch, hesabınızı doğrudan yeni bir telefona aktarmanıza izin vermek için yerel ağı kullanır. Yeni bir aygıta aktarım başlatmayı açıkça seçmediğiniz sürece kullanılmayacaktır.";

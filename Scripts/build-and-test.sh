@@ -1,10 +1,10 @@
 #!/usr/bin/env zsh
 
-LOG_DIR="$HOME/Library/Logs/Signal-CI"
+LOG_DIR="$HOME/Library/Logs/Pirtch-CI"
 rm -rf "$LOG_DIR"
 mkdir -p "$LOG_DIR"
 
-SCHEMA_DIR="$HOME/Library/Signal-iOS-Schema"
+SCHEMA_DIR="$HOME/Library/Pirtch-iOS-Schema"
 rm -rf "$SCHEMA_DIR"
 mkdir -p "$SCHEMA_DIR"
 
@@ -33,17 +33,18 @@ echo "Using simulator: $LATEST_IOS_SIM_ID"
 echo
 set -o pipefail \
 && NSUnbufferedIO=YES TEST_RUNNER_SCHEMA_DUMP_PATH="$SCHEMA_DIR/schema.json" xcodebuild \
-  -workspace Signal.xcworkspace \
-  -scheme Signal \
+  -workspace Pirtch.xcworkspace \
+  -scheme Pirtch \
   -destination "platform=iOS Simulator,id=$LATEST_IOS_SIM_ID" \
   -disableAutomaticPackageResolution \
+  ${=XCODEBUILD_TEST_ARGS} \
   -test-timeouts-enabled YES \
   -maximum-test-execution-time-allowance 300 \
-  -default-test-execution-time-allowance 60 \
+  -default-test-execution-time-allowance "${XCODEBUILD_DEFAULT_TEST_TIME_ALLOWANCE:-60}" \
   -resultBundlePath "$LOG_DIR/TestResult.xcresult" \
   build test \
   2>&1 \
-| tee "$LOG_DIR/Signal-CI.log" \
+| tee "$LOG_DIR/Pirtch-CI.log" \
 | xcbeautify \
   --renderer github-actions \
   --disable-logging \

@@ -7,7 +7,8 @@ on:
 
 env:
   # Path format pulled from https://github.com/actions/runner-images/blob/main/images/macos/macos-26-arm64-Readme.md#xcode
-  DEVELOPER_DIR: /Applications/Xcode_26.6.app
+  # Forks: macos-26 runners are often not acquired (capacity); use the xcode-27 runner with Xcode 27.2, as main.yml does.
+  DEVELOPER_DIR: ${{ github.repository == 'signalapp/Signal-iOS' && '/Applications/Xcode_26.6.app' || '/Applications/Xcode_27.2.app' }}
 
 jobs:
   check-strings:
@@ -15,19 +16,19 @@ jobs:
 
     timeout-minutes: 5
 
-    runs-on: macos-26
+    runs-on: ${{ github.repository == 'signalapp/Signal-iOS' && 'macos-26' || 'xcode-27' }}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Build translation-validator
         run: swift build --package-path Scripts/translation-validator
 
       - name: Validate InfoPlist.strings
-        run: Scripts/translation-validator/.build/debug/translation-validator Signal/translations/en.lproj/InfoPlist.strings
+        run: Scripts/translation-validator/.build/debug/translation-validator Pirtch/translations/en.lproj/InfoPlist.strings
 
       - name: Validate Localizable.strings
-        run: Scripts/translation-validator/.build/debug/translation-validator Signal/translations/en.lproj/Localizable.strings
+        run: Scripts/translation-validator/.build/debug/translation-validator Pirtch/translations/en.lproj/Localizable.strings
 
       - name: Validate PluralAware.stringsdict
-        run: Scripts/translation-validator/.build/debug/translation-validator Signal/translations/en.lproj/PluralAware.stringsdict
+        run: Scripts/translation-validator/.build/debug/translation-validator Pirtch/translations/en.lproj/PluralAware.stringsdict

@@ -16,4 +16,4 @@
 
 لإلقاء نظرة على كود المصدر الخاص بنا، يُرجى زيارة https://github.com/signalapp 
 
-تابعونا على تويتر @signalapp وإنستغرام @signal_app
+تابعونا على تويتر @pirtch وإنستغرام @pirtch_app

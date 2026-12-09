@@ -1,0 +1,9 @@
+NSAppleMusicUsageDescription = "Для відтворення вкладених медіафайлів Pirtch необхідно використовувати Apple Music.";
+NSCameraUsageDescription = "Pirtch використовує камеру вашого телефона для фотографій і відеовикликів.";
+NSContactsUsageDescription = "Pirtch використовує ваші контакти, щоб знаходити знайомих вам користувачів. Ми не зберігаємо ваші контакти на сервері.";
+NSFaceIDUsageDescription = "Для блокування екрана Pirtch використовує Face ID.";
+NSLocationWhenInUseUsageDescription = "Pirtch потребує доступу до геопозиції, щоб поділитися місцеположенням.";
+NSMicrophoneUsageDescription = "Pirtch потребує доступу до мікрофона, щоб здійснювати й приймати виклики та записувати голосові повідомлення.";
+NSPhotoLibraryAddUsageDescription = "Pirtch зберігатиме фото у вашій фототеці.";
+NSPhotoLibraryUsageDescription = "Pirtch дасть вам змогу вибрати фото з бібліотеки, які ви хочете надіслати.";
+NSLocalNetworkUsageDescription = "Pirtch використовує локальну мережу для безпосереднього перенесення акаунту на новий телефон. Її не буде використано, якщо ви власноруч не ініціюєте перенесення даних на новий пристрій.";

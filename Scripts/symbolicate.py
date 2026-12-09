@@ -6,7 +6,7 @@ import os
 import subprocess
 import sys
 
-ENV_NAME = "SIGNAL_IOS_DSYMS"
+ENV_NAME = "PIRTCH_IOS_DSYMS"
 
 
 def error_and_die(to_log):

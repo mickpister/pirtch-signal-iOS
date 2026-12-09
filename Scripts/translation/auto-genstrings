@@ -6,14 +6,14 @@ BIN_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 REPO_ROOT=$BIN_DIR/../..
 cd "$REPO_ROOT"
 
-SSK_DIR="SignalServiceKit"
-SAE_DIR="SignalShareExtension"
-SUI_DIR="SignalUI"
-NSE_DIR="SignalNSE"
+SSK_DIR="PirtchServiceKit"
+SAE_DIR="PirtchShareExtension"
+SUI_DIR="PirtchUI"
+NSE_DIR="PirtchNSE"
 
-TARGETS=(Signal "${SSK_DIR}" "${SAE_DIR}" "${NSE_DIR}" "${SUI_DIR}")
+TARGETS=(Pirtch "${SSK_DIR}" "${SAE_DIR}" "${NSE_DIR}" "${SUI_DIR}")
 TMP="$(mktemp -d)"
-STRINGFILE="Signal/translations/en.lproj/Localizable.strings"
+STRINGFILE="Pirtch/translations/en.lproj/Localizable.strings"
 
 # Assert preconditions before we do any work
 # We're more likely to notice errors this way
@@ -34,7 +34,7 @@ find "${TARGETS[@]}" \
 		-name 'test' -o \
 		-name 'tests' -o \
 		-name 'OWSLocalizedString.swift' -o \
-		-name 'SignalServiceKit.h' \
+		-name 'PirtchServiceKit.h' \
 	')' \
 	-prune \
 	-o \

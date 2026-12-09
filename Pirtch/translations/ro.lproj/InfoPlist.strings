@@ -1,0 +1,9 @@
+NSAppleMusicUsageDescription = "Pirtch trebuie să folosească Apple Music pentru a reda atașamente media.";
+NSCameraUsageDescription = "Pirtch folosește camera foto pentru a face fotografii și apeluri video.";
+NSContactsUsageDescription = "Pirtch folosește contactele tale pentru a găsi utilizatori cunoscuți. Nu stocăm contactele tale pe server.";
+NSFaceIDUsageDescription = "Ecranul de blocare Pirtch utilizează Face ID.";
+NSLocationWhenInUseUsageDescription = "Pirtch are nevoie de acces la locația ta pentru a partaja locația curentă.";
+NSMicrophoneUsageDescription = "Pirtch are nevoie de acces la microfon pentru a efectua și primi apeluri telefonice și înregistra mesaje vocale.";
+NSPhotoLibraryAddUsageDescription = "Pirtch va salva fotografiile în biblioteca ta.";
+NSPhotoLibraryUsageDescription = "Pirtch îți permite să alegi ce fotografii să trimiți din biblioteca ta.";
+NSLocalNetworkUsageDescription = "Pirtch folosește rețeaua locală pentru a permite transferul direct al contului de utilizator pe un nou telefon. Funcția va fi folosită doar dacă alegi explicit să inițiezi un transfer către un nou dispozitiv.";

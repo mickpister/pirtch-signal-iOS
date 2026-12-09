@@ -186,10 +186,10 @@ def process_objc_ast(namespace: Namespace, file_path: str, raw_ast: str) -> None
         prefix, remainder = split_objc_ast_prefix(line)
 
         if remainder.startswith("ObjCInterfaceDecl "):
-            # |-ObjCInterfaceDecl 0x112510490 <SignalDataStoreCommon/ObjCMessage.h:14:1, line:25:2> line:14:12 ObjCMessage
+            # |-ObjCInterfaceDecl 0x112510490 <PirtchDataStoreCommon/ObjCMessage.h:14:1, line:25:2> line:14:12 ObjCMessage
             process_objc_interface(namespace, file_path, lines, prefix, remainder)
         elif remainder.startswith("ObjCCategoryDecl "):
-            # |-ObjCCategoryDecl 0x112510d58 <SignalDataStoreCommon/ObjCMessage.m:18:1, line:22:2> line:18:12
+            # |-ObjCCategoryDecl 0x112510d58 <PirtchDataStoreCommon/ObjCMessage.m:18:1, line:22:2> line:18:12
             process_objc_category(namespace, file_path, lines, prefix, remainder)
         elif remainder.startswith("ObjCImplementationDecl "):
             # `-ObjCImplementationDecl 0x112510f20 <line:24:1, line:87:1> line:24:17 ObjCMessage
@@ -210,9 +210,9 @@ def process_objc_ast(namespace: Namespace, file_path: str, raw_ast: str) -> None
             )
 
 
-# |-EnumDecl 0x7fd576047310 </Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.2.sdk/System/Library/Frameworks/CoreFoundation.framework/Headers/CFAvailability.h:127:43, /Users/matthew/code/workspace/ows/Signal-iOS-2/SignalServiceKit/src/Messages/TSCall.h:12:29> col:29 RPRecentCallType 'NSUInteger':'unsigned long'
+# |-EnumDecl 0x7fd576047310 </Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.2.sdk/System/Library/Frameworks/CoreFoundation.framework/Headers/CFAvailability.h:127:43, /Users/matthew/code/workspace/ows/Pirtch-iOS-2/PirtchServiceKit/src/Messages/TSCall.h:12:29> col:29 RPRecentCallType 'NSUInteger':'unsigned long'
 # | `-EnumExtensibilityAttr 0x7fd5760473f0 </Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.2.sdk/System/Library/Frameworks/CoreFoundation.framework/Headers/CFAvailability.h:116:45, col:68> Open
-# |-TypedefDecl 0x7fd576047488 </Users/matthew/code/workspace/ows/Signal-iOS-2/SignalServiceKit/src/Messages/TSCall.h:12:1, col:29> col:29 referenced RPRecentCallType 'enum RPRecentCallType':'enum RPRecentCallType'
+# |-TypedefDecl 0x7fd576047488 </Users/matthew/code/workspace/ows/Pirtch-iOS-2/PirtchServiceKit/src/Messages/TSCall.h:12:1, col:29> col:29 referenced RPRecentCallType 'enum RPRecentCallType':'enum RPRecentCallType'
 # | `-ElaboratedType 0x7fd576047430 'enum RPRecentCallType' sugar
 # |   `-EnumType 0x7fd5760473d0 'enum RPRecentCallType'
 # |     `-Enum 0x7fd576047518 'RPRecentCallType'
@@ -270,18 +270,18 @@ def process_objc_type_declaration(namespace, file_path, lines, prefix, remainder
     enum_type_map[type3] = enum_type
 
 
-# |-ObjCInterfaceDecl 0x10f5d2b60 <SignalDataStoreCommon/ObjCBaseModel.h:15:1, col:8> col:8 SDSDataStore
+# |-ObjCInterfaceDecl 0x10f5d2b60 <PirtchDataStoreCommon/ObjCBaseModel.h:15:1, col:8> col:8 SDSDataStore
 # |-ObjCInterfaceDecl 0x10f5d2c10 <line:17:1, line:29:2> line:17:12 ObjCBaseModel
 # | |-ObjCPropertyDecl 0x10f5d2d40 <line:19:1, col:43> col:43 uniqueId 'NSString * _Nonnull':'NSString *' readonly nonatomic
 # ...
-# |-ObjCInterfaceDecl 0x10f5d3490 <SignalDataStoreCommon/ObjCMessage.h:14:1, line:25:2> line:14:12 ObjCMessage
+# |-ObjCInterfaceDecl 0x10f5d3490 <PirtchDataStoreCommon/ObjCMessage.h:14:1, line:25:2> line:14:12 ObjCMessage
 # | |-super ObjCInterface 0x10f5d2c10 'ObjCBaseModel'
 # | |-ObjCImplementation 0x10f5d3f20 'ObjCMessage'
 # | |-ObjCPropertyDecl 0x10f5d35d0 <line:16:1, col:43> col:43 body 'NSString * _Nonnull':'NSString *' readonly nonatomic strong
 def process_objc_interface(
     namespace: Namespace, file_path: str, lines, decl_prefix, decl_remainder
 ):
-    # |-ObjCInterfaceDecl 0x10ab2fd58 </Users/matthew/code/workspace/ows/Signal-iOS-2/SignalDataStore/SignalDataStoreCommon/ObjCMessageWAuthor.h:13:1, line:26:2> line:13:12 ObjCMessageWAuthor
+    # |-ObjCInterfaceDecl 0x10ab2fd58 </Users/matthew/code/workspace/ows/Pirtch-iOS-2/PirtchDataStore/PirtchDataStoreCommon/ObjCMessageWAuthor.h:13:1, line:26:2> line:13:12 ObjCMessageWAuthor
     # | |-super ObjCInterface 0x10ab2f490 'ObjCMessage'
 
     super_class_name = None
@@ -305,7 +305,7 @@ def process_objc_interface(
     )
 
 
-# |-ObjCCategoryDecl 0x10f5d3d58 <SignalDataStoreCommon/ObjCMessage.m:18:1, line:22:2> line:18:12
+# |-ObjCCategoryDecl 0x10f5d3d58 <PirtchDataStoreCommon/ObjCMessage.m:18:1, line:22:2> line:18:12
 # | |-ObjCInterface 0x10f5d3490 'ObjCMessage'
 # | |-ObjCPropertyDecl 0x10f5d3e20 <line:20:1, col:43> col:43 ignore 'NSString * _Nonnull':'NSString *' readonly nonatomic strong
 # | `-ObjCMethodDecl 0x10f5d3e98 <col:43> col:43 implicit - ignore 'NSString * _Nonnull':'NSString *'
@@ -335,7 +335,7 @@ def process_objc_category(namespace, file_path, lines, decl_prefix, decl_remaind
     )
 
 
-# |-ObjCCategoryDecl 0x10f5d3d58 <SignalDataStoreCommon/ObjCMessage.m:18:1, line:22:2> line:18:12
+# |-ObjCCategoryDecl 0x10f5d3d58 <PirtchDataStoreCommon/ObjCMessage.m:18:1, line:22:2> line:18:12
 # | |-ObjCInterface 0x10f5d3490 'ObjCMessage'
 # | |-ObjCPropertyDecl 0x10f5d3e20 <line:20:1, col:43> col:43 ignore 'NSString * _Nonnull':'NSString *' readonly nonatomic strong
 # | `-ObjCMethodDecl 0x10f5d3e98 <col:43> col:43 implicit - ignore 'NSString * _Nonnull':'NSString *'
@@ -355,7 +355,7 @@ def process_objc_protocol_decl(
         clazz.is_implemented = True
 
 
-# |-ObjCCategoryDecl 0x10f5d3d58 <SignalDataStoreCommon/ObjCMessage.m:18:1, line:22:2> line:18:12
+# |-ObjCCategoryDecl 0x10f5d3d58 <PirtchDataStoreCommon/ObjCMessage.m:18:1, line:22:2> line:18:12
 # | |-ObjCInterface 0x10f5d3490 'ObjCMessage'
 # | |-ObjCPropertyDecl 0x10f5d3e20 <line:20:1, col:43> col:43 ignore 'NSString * _Nonnull':'NSString *' readonly nonatomic strong
 # | `-ObjCMethodDecl 0x10f5d3e98 <col:43> col:43 implicit - ignore 'NSString * _Nonnull':'NSString *'
@@ -632,7 +632,7 @@ def find_header_include_paths(include_path):
 #
 # For example:
 #
-# #import <SignalServiceKit/OWSFailedAttachmentDownloadsJob.h>
+# #import <PirtchServiceKit/OWSFailedAttachmentDownloadsJob.h>
 #
 # To simulate this, we walk the project directories and copy
 # headers into per-framework directories.
@@ -656,8 +656,8 @@ def gather_module_headers():
     module_header_dir_path = tempfile.mkdtemp()
 
     for project_name in (
-        "SignalServiceKit",
-        "Signal",
+        "PirtchServiceKit",
+        "Pirtch",
     ):
         src_dir_path = os.path.join(git_repo_path, project_name)
         copy_module_headers(src_dir_path, project_name, module_header_dir_path)
@@ -669,18 +669,18 @@ def gather_module_headers():
 
 
 def get_pch_include(file_path):
-    ssk_path = os.path.join(git_repo_path, "SignalServiceKit") + os.sep
-    s_path = os.path.join(git_repo_path, "Signal") + os.sep
-    sae_path = os.path.join(git_repo_path, "SignalShareExtension") + os.sep
+    ssk_path = os.path.join(git_repo_path, "PirtchServiceKit") + os.sep
+    s_path = os.path.join(git_repo_path, "Pirtch") + os.sep
+    sae_path = os.path.join(git_repo_path, "PirtchShareExtension") + os.sep
     if file_path.startswith(ssk_path):
         return os.path.join(
-            git_repo_path, "SignalServiceKit/SignalServiceKit-prefix.pch"
+            git_repo_path, "PirtchServiceKit/PirtchServiceKit-prefix.pch"
         )
     elif file_path.startswith(s_path):
-        return os.path.join(git_repo_path, "Signal/Signal-Prefix.pch")
+        return os.path.join(git_repo_path, "Pirtch/Pirtch-Prefix.pch")
     elif file_path.startswith(sae_path):
         return os.path.join(
-            git_repo_path, "SignalShareExtension/SignalShareExtension-Prefix.pch"
+            git_repo_path, "PirtchShareExtension/PirtchShareExtension-Prefix.pch"
         )
     else:
         fail("Couldn't determine .pch for file:", file_path)
@@ -799,7 +799,7 @@ if __name__ == "__main__":
     iphoneos_sdk_path = output.strip()
 
     header_include_paths = []
-    header_include_paths.extend(find_header_include_paths("SignalServiceKit"))
+    header_include_paths.extend(find_header_include_paths("PirtchServiceKit"))
 
     # SDS code generation uses clang to parse the AST of Objective-C files.
     # We're parsing these files outside the context of an XCode workspace,

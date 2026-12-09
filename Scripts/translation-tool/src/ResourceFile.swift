@@ -62,7 +62,7 @@ struct ResourceFile: TranslatableFile {
         "\(Self.relativeDirectoryPath)/en.lproj/\(filename)"
     }
 
-    private static let relativeDirectoryPath = "Signal/translations"
+    private static let relativeDirectoryPath = "Pirtch/translations"
 
     private func relativePath(for languageCode: String) -> String {
         return "\(Self.relativeDirectoryPath)/\(languageCode).lproj/\(filename)"

@@ -1157,7 +1157,7 @@ def generate_swift_extensions_for_model(clazz):
 
     record_type = get_record_type(clazz)
 
-    # TODO: We'll need to import SignalServiceKit for non-SSK models.
+    # TODO: We'll need to import PirtchServiceKit for non-SSK models.
 
     swift_body = """//
 // Copyright 2022 Signal Messenger, LLC
@@ -2466,7 +2466,7 @@ def update_record_type_map(record_type_swift_path, record_type_json_path):
 
     sds_common.write_text_file_if_changed(record_type_json_path, json_string)
 
-    # TODO: We'll need to import SignalServiceKit for non-SSK classes.
+    # TODO: We'll need to import PirtchServiceKit for non-SSK classes.
 
     swift_body = """//
 // Copyright 2022 Signal Messenger, LLC
