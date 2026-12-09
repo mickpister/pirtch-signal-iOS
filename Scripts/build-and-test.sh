@@ -40,7 +40,7 @@ set -o pipefail \
   ${=XCODEBUILD_TEST_ARGS} \
   -test-timeouts-enabled YES \
   -maximum-test-execution-time-allowance 300 \
-  -default-test-execution-time-allowance 60 \
+  -default-test-execution-time-allowance "${XCODEBUILD_DEFAULT_TEST_TIME_ALLOWANCE:-60}" \
   -resultBundlePath "$LOG_DIR/TestResult.xcresult" \
   build test \
   2>&1 \

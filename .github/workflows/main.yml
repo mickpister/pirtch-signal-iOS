@@ -82,6 +82,9 @@ jobs:
           # Forks run on the standard Xcode runner (3 cores) instead of the xlarge one: run Swift Testing/XCTest serially so
           # tests that block a thread on async work cannot starve the shared cooperative thread pool.
           XCODEBUILD_TEST_ARGS: ${{ github.repository == 'signalapp/Signal-iOS' && ' ' || '-parallel-testing-enabled NO' }}
+          # Serial tests on the 3-core fork runner are slower than upstream's xlarge runner: synchronous DB-heavy tests
+          # (e.g. OWSUDManagerTest/testMode_withProfileKey) can exceed the 60s default allowance. Upstream keeps 60s.
+          XCODEBUILD_DEFAULT_TEST_TIME_ALLOWANCE: ${{ github.repository == 'signalapp/Signal-iOS' && '60' || '180' }}
         run: Scripts/build-and-test.sh
 
       - name: Check acknowledgements
