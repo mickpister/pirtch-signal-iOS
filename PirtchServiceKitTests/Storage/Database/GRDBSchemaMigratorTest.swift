@@ -2180,14 +2180,16 @@ struct GRDBSchemaMigratorTest {
                 db,
                 sql: "SELECT collection, key FROM keyvalue WHERE collection != 'NotificationPreferences' ORDER BY collection, key",
             ).map { ($0["collection"] as String, $0["key"] as String) }
+            // ORDER BY collection uses binary collation: "PirtchPreferences" sorts
+            // before "SSKPreferences" (upstream's "SignalPreferences" sorted after it).
             #expect(remaining.map(\.0) == [
-                "SSKPreferences",
                 "PirtchPreferences",
+                "SSKPreferences",
                 "kOWSSoundsStorageNotificationCollection",
             ])
             #expect(remaining.map(\.1) == [
-                "areLegacyLinkPreviewsEnabled",
                 "Screen Security Key",
+                "areLegacyLinkPreviewsEnabled",
                 "some-thread-unique-id",
             ])
         }
