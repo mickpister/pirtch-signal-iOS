@@ -17,13 +17,14 @@ concurrency:
 
 env:
   # Path format pulled from https://github.com/actions/runner-images/blob/main/images/macos/macos-26-arm64-Readme.md#xcode
-  DEVELOPER_DIR: /Applications/Xcode_26.6.app
+  # Forks: macos-26 runners are often not acquired (capacity); use the xcode-27 runner with Xcode 27.2, as main.yml does.
+  DEVELOPER_DIR: ${{ github.repository == 'signalapp/Signal-iOS' && '/Applications/Xcode_26.6.app' || '/Applications/Xcode_27.2.app' }}
 
 jobs:
   build:
     name: build
     timeout-minutes: 5
-    runs-on: macos-26
+    runs-on: ${{ github.repository == 'signalapp/Signal-iOS' && 'macos-26' || 'xcode-27' }}
     steps:
       - uses: actions/checkout@v7
 

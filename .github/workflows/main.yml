@@ -183,14 +183,14 @@ jobs:
 
     timeout-minutes: 10
 
-    runs-on: macos-26
+    runs-on: ${{ github.repository == 'signalapp/Signal-iOS' && 'macos-26' || 'xcode-27' }}
 
     if: github.event_name == 'pull_request'
 
     steps:
       - name: Set Xcode version
         run: |
-          echo DEVELOPER_DIR=/Applications/Xcode_26.6.app >> "$GITHUB_ENV"
+          echo DEVELOPER_DIR=${{ github.repository == 'signalapp/Signal-iOS' && '/Applications/Xcode_26.6.app' || '/Applications/Xcode_27.2.app' }} >> "$GITHUB_ENV"
 
       - uses: actions/checkout@v7
 
