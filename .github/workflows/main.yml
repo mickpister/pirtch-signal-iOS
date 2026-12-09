@@ -97,6 +97,64 @@ jobs:
           name: Database Schema
           path: ~/Library/Pirtch-iOS-Schema
 
+  build_unsigned:
+    name: Build unsigned app (no signing)
+    # No Apple account or certificates: code signing is turned off, and the result is an unsigned .ipa artifact.
+    timeout-minutes: 120
+    runs-on: ${{ github.repository == 'signalapp/Signal-iOS' && 'xcode-27-xlarge' || 'xcode-27' }}
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Check Xcode version
+        run: |
+          Scripts/check_xcode_version.py --relaxed
+
+      - name: Download Metal toolchain
+        run: |
+          xcodebuild -downloadComponent MetalToolchain
+
+      - name: Resolve Swift packages
+        run: |
+          xcodebuild -resolvePackageDependencies -workspace Pirtch.xcworkspace -scheme Pirtch
+
+      - name: Build unsigned app for iOS devices
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -workspace Pirtch.xcworkspace \
+            -scheme Pirtch \
+            -configuration Debug \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            -disableAutomaticPackageResolution \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build \
+            2>&1 | tee "$RUNNER_TEMP/build-unsigned.log" | xcbeautify --renderer github-actions --disable-logging
+
+      - name: Package unsigned .ipa
+        run: |
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$RUNNER_TEMP/dd/Build/Products/Debug-iphoneos/Pirtch.app" "$RUNNER_TEMP/ipa/Payload/"
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "$GITHUB_WORKSPACE/Pirtch-unsigned.ipa" Payload)
+
+      - name: Upload unsigned .ipa
+        uses: actions/upload-artifact@v6
+        with:
+          name: Pirtch-unsigned-ipa
+          path: Pirtch-unsigned.ipa
+
+      - name: Upload build log
+        uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: build-unsigned-log
+          path: ${{ runner.temp }}/build-unsigned.log
+
   check_autogenstrings:
     name: Check if strings file is outdated
 

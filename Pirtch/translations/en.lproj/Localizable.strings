@@ -1135,14 +1135,14 @@
 /* Subtitle on the Backups settings landing page. */
 "BACKUP_SETTINGS_LANDING_PAGE_SUBTITLE" = "Back up your message history so you never lose data when you get a new phone or reinstall Pirtch.";
 
-/* Button to begin setting up Pirtch Secure Backups on the Backups settings landing page. */
-"BACKUP_SETTINGS_LANDING_SET_UP_BUTTON" = "Set Up";
-
 /* Description of Pirtch Secure Backups on the Backups settings landing page. */
 "BACKUP_SETTINGS_LANDING_PIRTCH_BACKUPS_BODY" = "Automatic backups with Pirtch's secure, end-to-end encrypted storage service.";
 
 /* Title for the Pirtch Secure Backups cell on the Backups settings landing page. */
 "BACKUP_SETTINGS_LANDING_PIRTCH_BACKUPS_TITLE" = "Pirtch Secure Backups";
+
+/* Button to begin setting up Pirtch Secure Backups on the Backups settings landing page. */
+"BACKUP_SETTINGS_LANDING_SET_UP_BUTTON" = "Set Up";
 
 /* Button to view settings for remote backups on the Backups settings landing page. */
 "BACKUP_SETTINGS_LANDING_VIEW_SETTINGS_BUTTON" = "View Settings";
@@ -2530,14 +2530,14 @@
 /* Indicates that the user has a pending request with the other account. Embeds {{name}} */
 "CONTACT_ABOUT_SHEET_PENDING_REQUEST" = "Pending message request";
 
+/* A label indicating a user is a pirtch connection. */
+"CONTACT_ABOUT_SHEET_PIRTCH_CONNECTION_LABEL" = "Pirtch Connection";
+
 /* A label on the profile about sheet */
 "CONTACT_ABOUT_SHEET_PROFILE_NAMES_EDUCATION" = "Profile names are not verified";
 
 /* Message for a tooltip that appears above a parenthesized name for another user, indicating that that name is the name the other user set for themself. Embeds {{name}} */
 "CONTACT_ABOUT_SHEET_SECONDARY_NAME_TOOLTIP_MESSAGE" = "“%1$@” is the profile name this person set for themselves in Pirtch.";
-
-/* A label indicating a user is a pirtch connection. */
-"CONTACT_ABOUT_SHEET_PIRTCH_CONNECTION_LABEL" = "Pirtch Connection";
 
 /* The title for a contact 'about' sheet. */
 "CONTACT_ABOUT_SHEET_TITLE" = "About";
@@ -2653,11 +2653,11 @@
 /* Title for the sheet for choosing which photo to include when sharing a contact. */
 "CONTACT_SHARE_AVATAR_PICKER_TITLE" = "Select a photo to share";
 
-/* Accessibility label for the row that chooses which photo to include when sharing a contact. */
-"CONTACT_SHARE_AVATAR_ROW_LABEL" = "Photo";
-
 /* Name of the option to share a contact's Pirtch profile photo. Read by VoiceOver on the option, and as the current value of the photo row when it's selected. */
 "CONTACT_SHARE_AVATAR_PIRTCH_PHOTO" = "Pirtch profile photo";
+
+/* Accessibility label for the row that chooses which photo to include when sharing a contact. */
+"CONTACT_SHARE_AVATAR_ROW_LABEL" = "Photo";
 
 /* Name of the option to share a contact's photo from the phone's contacts. Read by VoiceOver on the option, and as the current value of the photo row when it's selected. */
 "CONTACT_SHARE_AVATAR_SYSTEM_CONTACT_PHOTO" = "Contacts photo";
@@ -2815,11 +2815,11 @@
 /* table section header for section containing groups */
 "CONVERSATION_PICKER_SECTION_GROUPS" = "Groups";
 
-/* table section header for section containing recent conversations */
-"CONVERSATION_PICKER_SECTION_RECENTS" = "Recent Chats";
-
 /* table section header for section containing contacts */
 "CONVERSATION_PICKER_SECTION_PIRTCH_CONTACTS" = "People";
+
+/* table section header for section containing recent conversations */
+"CONVERSATION_PICKER_SECTION_RECENTS" = "Recent Chats";
 
 /* table section header for section containing stories */
 "CONVERSATION_PICKER_SECTION_STORIES" = "Stories";
@@ -4786,11 +4786,11 @@
 /* Label for the 'share group link via iOS sharing UI' button in the 'group link' view. */
 "GROUP_LINK_VIEW_SHARE_LINK_VIA_IOS_SHARING" = "Share";
 
-/* Label for the 'share group link via QR code' button in the 'group link' view. */
-"GROUP_LINK_VIEW_SHARE_LINK_VIA_QR_CODE" = "QR Code";
-
 /* Label for the 'share group link via Pirtch' button in the 'group link' view. */
 "GROUP_LINK_VIEW_SHARE_LINK_VIA_PIRTCH" = "Share via Pirtch";
+
+/* Label for the 'share group link via QR code' button in the 'group link' view. */
+"GROUP_LINK_VIEW_SHARE_LINK_VIA_QR_CODE" = "QR Code";
 
 /* Message for the 'share group link' action sheet in the 'group link' view. */
 "GROUP_LINK_VIEW_SHARE_SHEET_MESSAGE" = "Anyone with this link can view this group’s name and members and request to join.  Share it with people you trust.";
@@ -7891,6 +7891,18 @@
 /* Toast indicating that a PIN has been created. */
 "PINS_MEGAPHONE_TOAST" = "PIN created. You can change it in settings.";
 
+/* Shown in the header when the user hasn't provided a custom name for a call. */
+"PIRTCH_CALL" = "Pirtch Call";
+
+/* Placeholder of the 'Account ID' username field. */
+"PIRTCH_LOGIN_ACCOUNT_ID_PLACEHOLDER_TITLE" = "Account ID";
+
+/* Placeholder of the 'Recovery Key' password field. */
+"PIRTCH_LOGIN_RECOVERY_KEY_PLACEHOLDER_TITLE" = "Recovery Key";
+
+/* Title for the sheet presented when user taps on Pirtch Proxy link in chat. */
+"PIRTCH_PROXY" = "Pirtch Proxy Server";
+
 /* Accessibility label for button to start media playback */
 "PLAY_BUTTON_ACCESSABILITY_LABEL" = "Play Media";
 
@@ -8539,69 +8551,6 @@
 /* During re-registration, users may be asked to re-enter their PIN code. This is the title on the screen where this happens. */
 "REGISTRATION_PIN_ENTER_EXISTING_TITLE" = "Enter your PIN";
 
-/* During registration, users set up their profile. Users input a family name. This is the placeholder for that field. */
-"REGISTRATION_PROFILE_SETUP_FAMILY_NAME_FIELD_PLACEHOLDER" = "Last Name";
-
-/* During registration, users can choose who can see their phone number. */
-"REGISTRATION_PROFILE_SETUP_FIND_MY_NUMBER_TITLE" = "Who can find me by number?";
-
-/* During registration, users set up their profile. Users input a given name. This is the placeholder for that field. */
-"REGISTRATION_PROFILE_SETUP_GIVEN_NAME_FIELD_PLACEHOLDER" = "First Name";
-
-/* During registration, users set up their profile. They can learn more about the privacy of their profile by clicking a \"learn more\" button. This is the message on a sheet that appears when they do that. */
-"REGISTRATION_PROFILE_SETUP_MORE_INFO_DETAILS" = "Your name, photo and changes to it will be visible to your contacts and when you start or accept new chats.";
-
-/* During registration, users set up their profile. They can learn more about the privacy of their profile by clicking a \"learn more\" button. This is the title on a sheet that appears when they do that. */
-"REGISTRATION_PROFILE_SETUP_MORE_INFO_TITLE" = "About Profile Privacy";
-
-/* During registration, users set up their profile. This is the subtitle on the screen where this is done. It tells users about the privacy of their profile. A \"learn more\" link will be added to the end of this string. */
-"REGISTRATION_PROFILE_SETUP_SUBTITLE" = "Profiles are visible to people you message, contacts, and groups.";
-
-/* During registration, users set up their profile. This is the title on the screen where this is done. */
-"REGISTRATION_PROFILE_SETUP_TITLE" = "Set up your profile";
-
-/* Error shown if an SMS/call service provider is unable to send a verification code to the provided number. */
-"REGISTRATION_PROVIDER_FAILURE_MESSAGE_PERMANENT" = "We are unable to send an SMS to your number. Please try again in several hours.";
-
-/* Error shown if an SMS/call service provider is temporarily unable to send a verification code to the provided number. */
-"REGISTRATION_PROVIDER_FAILURE_MESSAGE_TRANSIENT" = "We are unable to send an SMS to your number. Please try again in a few minutes.";
-
-/* Message for a button in the registration flow that allows restoring from a local backup */
-"REGISTRATION_RESTORE_FROM_LOCAL_BACKUP_BUTTON_MESSAGE" = "Restore your account and messages from a folder saved on your device";
-
-/* Title for a button in the registration flow that allows restoring from a local backup */
-"REGISTRATION_RESTORE_FROM_LOCAL_BACKUP_BUTTON_TITLE" = "Restore On-Device Backup";
-
-/* Third step in directions for how to make a backup */
-"REGISTRATION_RESTORE_METHOD_MAKE_BACKUP_TUTORIAL_ENABLE_BACKUPS" = "Enable backups and wait until your backup is complete";
-
-/* First step in directions for how to make a backup */
-"REGISTRATION_RESTORE_METHOD_MAKE_BACKUP_TUTORIAL_OPEN_PIRTCH" = "Open Pirtch on your old device";
-
-/* Second step in directions for how to make a backup */
-"REGISTRATION_RESTORE_METHOD_MAKE_BACKUP_TUTORIAL_TAP_SETTINGS" = "Tap Settings > Backups";
-
-/* No comment provided by engineer. */
-"REGISTRATION_RESTRICTED_MESSAGE" = "You need to register before you can send a message.";
-
-/* Body of error notifying restore failed. */
-"REGISTRATION_SCAN_QR_CODE_FAILED_BODY" = "Failed to restore from old device. Try again.";
-
-/* Title of error notifying restore failed. */
-"REGISTRATION_SCAN_QR_CODE_FAILED_TITLE" = "Restore failed";
-
-/* Title for screen containing QR code that users scan with their old phone when they want to transfer/restore their message history to a new device. */
-"REGISTRATION_SCAN_QR_CODE_TITLE" = "Scan this code with your old device";
-
-/* Tutorial text describing the first step to scanning the restore/transfer QR code with your old phone: opening Pirtch */
-"REGISTRATION_SCAN_QR_CODE_TUTORIAL_OPEN_PIRTCH" = "Open Pirtch on your old device";
-
-/* Tutorial text describing the third step to scanning the restore/transfer QR code with your old phone: scan the code */
-"REGISTRATION_SCAN_QR_CODE_TUTORIAL_SCAN" = "Scan this code with the camera";
-
-/* Tutorial text describing the second step to scanning the restore/transfer QR code with your old phone: tap the camera icon */
-"REGISTRATION_SCAN_QR_CODE_TUTORIAL_TAP_CAMERA" = "Tap the camera icon";
-
 /* Description for the 'Pirtch Login' screen. */
 "REGISTRATION_PIRTCH_LOGIN_BODY" = "Enter your account ID followed by your recovery key to restore your account.";
 
@@ -8733,6 +8682,69 @@
 
 /* Title text for the 'Pirtch Login' screen. */
 "REGISTRATION_PIRTCH_LOGIN_TITLE" = "Pirtch Login";
+
+/* During registration, users set up their profile. Users input a family name. This is the placeholder for that field. */
+"REGISTRATION_PROFILE_SETUP_FAMILY_NAME_FIELD_PLACEHOLDER" = "Last Name";
+
+/* During registration, users can choose who can see their phone number. */
+"REGISTRATION_PROFILE_SETUP_FIND_MY_NUMBER_TITLE" = "Who can find me by number?";
+
+/* During registration, users set up their profile. Users input a given name. This is the placeholder for that field. */
+"REGISTRATION_PROFILE_SETUP_GIVEN_NAME_FIELD_PLACEHOLDER" = "First Name";
+
+/* During registration, users set up their profile. They can learn more about the privacy of their profile by clicking a \"learn more\" button. This is the message on a sheet that appears when they do that. */
+"REGISTRATION_PROFILE_SETUP_MORE_INFO_DETAILS" = "Your name, photo and changes to it will be visible to your contacts and when you start or accept new chats.";
+
+/* During registration, users set up their profile. They can learn more about the privacy of their profile by clicking a \"learn more\" button. This is the title on a sheet that appears when they do that. */
+"REGISTRATION_PROFILE_SETUP_MORE_INFO_TITLE" = "About Profile Privacy";
+
+/* During registration, users set up their profile. This is the subtitle on the screen where this is done. It tells users about the privacy of their profile. A \"learn more\" link will be added to the end of this string. */
+"REGISTRATION_PROFILE_SETUP_SUBTITLE" = "Profiles are visible to people you message, contacts, and groups.";
+
+/* During registration, users set up their profile. This is the title on the screen where this is done. */
+"REGISTRATION_PROFILE_SETUP_TITLE" = "Set up your profile";
+
+/* Error shown if an SMS/call service provider is unable to send a verification code to the provided number. */
+"REGISTRATION_PROVIDER_FAILURE_MESSAGE_PERMANENT" = "We are unable to send an SMS to your number. Please try again in several hours.";
+
+/* Error shown if an SMS/call service provider is temporarily unable to send a verification code to the provided number. */
+"REGISTRATION_PROVIDER_FAILURE_MESSAGE_TRANSIENT" = "We are unable to send an SMS to your number. Please try again in a few minutes.";
+
+/* Message for a button in the registration flow that allows restoring from a local backup */
+"REGISTRATION_RESTORE_FROM_LOCAL_BACKUP_BUTTON_MESSAGE" = "Restore your account and messages from a folder saved on your device";
+
+/* Title for a button in the registration flow that allows restoring from a local backup */
+"REGISTRATION_RESTORE_FROM_LOCAL_BACKUP_BUTTON_TITLE" = "Restore On-Device Backup";
+
+/* Third step in directions for how to make a backup */
+"REGISTRATION_RESTORE_METHOD_MAKE_BACKUP_TUTORIAL_ENABLE_BACKUPS" = "Enable backups and wait until your backup is complete";
+
+/* First step in directions for how to make a backup */
+"REGISTRATION_RESTORE_METHOD_MAKE_BACKUP_TUTORIAL_OPEN_PIRTCH" = "Open Pirtch on your old device";
+
+/* Second step in directions for how to make a backup */
+"REGISTRATION_RESTORE_METHOD_MAKE_BACKUP_TUTORIAL_TAP_SETTINGS" = "Tap Settings > Backups";
+
+/* No comment provided by engineer. */
+"REGISTRATION_RESTRICTED_MESSAGE" = "You need to register before you can send a message.";
+
+/* Body of error notifying restore failed. */
+"REGISTRATION_SCAN_QR_CODE_FAILED_BODY" = "Failed to restore from old device. Try again.";
+
+/* Title of error notifying restore failed. */
+"REGISTRATION_SCAN_QR_CODE_FAILED_TITLE" = "Restore failed";
+
+/* Title for screen containing QR code that users scan with their old phone when they want to transfer/restore their message history to a new device. */
+"REGISTRATION_SCAN_QR_CODE_TITLE" = "Scan this code with your old device";
+
+/* Tutorial text describing the first step to scanning the restore/transfer QR code with your old phone: opening Pirtch */
+"REGISTRATION_SCAN_QR_CODE_TUTORIAL_OPEN_PIRTCH" = "Open Pirtch on your old device";
+
+/* Tutorial text describing the third step to scanning the restore/transfer QR code with your old phone: scan the code */
+"REGISTRATION_SCAN_QR_CODE_TUTORIAL_SCAN" = "Scan this code with the camera";
+
+/* Tutorial text describing the second step to scanning the restore/transfer QR code with your old phone: tap the camera icon */
+"REGISTRATION_SCAN_QR_CODE_TUTORIAL_TAP_CAMERA" = "Tap the camera icon";
 
 /* Button when sending a verification code via sms failed, but resending via voice call might succeed. */
 "REGISTRATION_SMS_CODE_FAILED_TRY_VOICE_BUTTON" = "Voice Call";
@@ -9055,15 +9067,6 @@
 /* Message title describing the safety tip about unknown links in messages. */
 "SAFETY_TIPS_MESSAGE_LINKS_TITLE" = "Messages with web links";
 
-/* Message body describing the review names safety tip. */
-"SAFETY_TIPS_REVIEW_NAMES_BODY" = "Look out for the “Name not verified” notice. Everyone sets their own profile name in Pirtch.";
-
-/* Message body describing the review names safety tip in the 'view more' flow. */
-"SAFETY_TIPS_REVIEW_NAMES_BODY_VIEW_MORE" = "Look out for the “Name not verified” notice. Everyone sets their own profile name and photo in Pirtch. If you’re unsure who a new request is from, it’s safer to ignore it.";
-
-/* Message title describing the review names safety tip. */
-"SAFETY_TIPS_REVIEW_NAMES_TITLE" = "Review names and photos";
-
 /* Message body describing the pirtch chats tip. */
 "SAFETY_TIPS_PIRTCH_CHATS_BODY" = "Pirtch will never message you for your registration code, PIN, or recovery key. Never respond to a chat pretending to be Pirtch.";
 
@@ -9072,6 +9075,15 @@
 
 /* Message title describing the pirtch chats tip. */
 "SAFETY_TIPS_PIRTCH_CHATS_TITLE" = "Don’t respond to chats from Pirtch";
+
+/* Message body describing the review names safety tip. */
+"SAFETY_TIPS_REVIEW_NAMES_BODY" = "Look out for the “Name not verified” notice. Everyone sets their own profile name in Pirtch.";
+
+/* Message body describing the review names safety tip in the 'view more' flow. */
+"SAFETY_TIPS_REVIEW_NAMES_BODY_VIEW_MORE" = "Look out for the “Name not verified” notice. Everyone sets their own profile name and photo in Pirtch. If you’re unsure who a new request is from, it’s safer to ignore it.";
+
+/* Message title describing the review names safety tip. */
+"SAFETY_TIPS_REVIEW_NAMES_TITLE" = "Review names and photos";
 
 /* Message contents for the vague message safety tip. */
 "SAFETY_TIPS_VAGUE_MESSAGE_BODY" = "Spammers often start with a simple message like “Hi” to draw you in. If you respond they may engage you further.";
@@ -10426,6 +10438,18 @@
 /* Title for the 'PINs' section of the privacy settings. */
 "SETTINGS_PINS_TITLE" = "Pirtch PIN";
 
+/* Label for the row in the 'Pirtch Login' section of the account settings. */
+"SETTINGS_PIRTCH_LOGIN_ACCOUNT_AND_RECOVERY" = "Account & Recovery";
+
+/* Footer for the 'Pirtch Login' section of the account settings. */
+"SETTINGS_PIRTCH_LOGIN_FOOTER" = "Your Pirtch Login is used to recover and restore your account. Keep your login info stored safely in a password manager you trust.";
+
+/* Title for toast confirming the Pirtch Login was saved successfully */
+"SETTINGS_PIRTCH_LOGIN_SAVED_SUCCESSFULLY_TITLE" = "Saved Pirtch Login";
+
+/* Title for the 'Pirtch Login' section of the account settings. */
+"SETTINGS_PIRTCH_LOGIN_TITLE" = "Pirtch Login";
+
 /* Footer for table section */
 "SETTINGS_PRIVACY_ADVANCED_FOOTER" = "Censorship circumvention, proxy, relay calls, and sealed sender settings.";
 
@@ -10533,18 +10557,6 @@
 
 /* Footer for setting for enabling & disabling contact and notification sharing with iOS. */
 "SETTINGS_SHARING_SUGGESTIONS_NOTIFICATIONS_FOOTER" = "Allow iOS access to Pirtch contacts and chats for features such as sharing suggestions and notifications.";
-
-/* Label for the row in the 'Pirtch Login' section of the account settings. */
-"SETTINGS_PIRTCH_LOGIN_ACCOUNT_AND_RECOVERY" = "Account & Recovery";
-
-/* Footer for the 'Pirtch Login' section of the account settings. */
-"SETTINGS_PIRTCH_LOGIN_FOOTER" = "Your Pirtch Login is used to recover and restore your account. Keep your login info stored safely in a password manager you trust.";
-
-/* Title for toast confirming the Pirtch Login was saved successfully */
-"SETTINGS_PIRTCH_LOGIN_SAVED_SUCCESSFULLY_TITLE" = "Saved Pirtch Login";
-
-/* Title for the 'Pirtch Login' section of the account settings. */
-"SETTINGS_PIRTCH_LOGIN_TITLE" = "Pirtch Login";
 
 /* Error shown in the two-factor authentication table when it fails to load. */
 "SETTINGS_TWO_FACTOR_AUTH_LOADING_ERROR_MESSAGE" = "Couldn’t load your two-factor authentication methods. Check your connection and try again.";
@@ -10749,18 +10761,6 @@
 
 /* notification action */
 "SHOW_THREAD_BUTTON_TITLE" = "Show Chat";
-
-/* Shown in the header when the user hasn't provided a custom name for a call. */
-"PIRTCH_CALL" = "Pirtch Call";
-
-/* Placeholder of the 'Account ID' username field. */
-"PIRTCH_LOGIN_ACCOUNT_ID_PLACEHOLDER_TITLE" = "Account ID";
-
-/* Placeholder of the 'Recovery Key' password field. */
-"PIRTCH_LOGIN_RECOVERY_KEY_PLACEHOLDER_TITLE" = "Recovery Key";
-
-/* Title for the sheet presented when user taps on Pirtch Proxy link in chat. */
-"PIRTCH_PROXY" = "Pirtch Proxy Server";
 
 /* body sent to contacts when inviting to Install Pirtch */
 "SMS_INVITE_BODY" = "I'm inviting you to install Pirtch! Here is the link:";
